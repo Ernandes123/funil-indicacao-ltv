@@ -44,17 +44,17 @@ Nunca colar valores de chaves no chat.
 - Fluxo completo testado em produção: cadastro → link único → indicação (inclusive em cadeia) → marcar compra → voucher VALE20 → avisado → usado.
 - Segurança: chave service_role legacy apareceu num print; chaves legacy foram **desativadas** e a chave de assinatura HS256 antiga foi **revogada**. Site usa só a `sb_secret_` nova.
 - Proteção da Vercel: só nas prévias; o site principal é público.
-- Banco ainda tem **dados de teste** (TESTE PEDRO, DANIELLE, Victoria, Elenice, Thays, Hélio...).
+- Dados de teste apagados em 03/12; banco zerado.
 
 ## Próximos passos (sequência combinada)
 
 **Fase 1 — Fechar o modelo**
 1. ✅ Código no GitHub.
 2. ✅ Projeto da Vercel conectado ao repositório (deploy automático a cada alteração em `main`).
-3. 🔧 (código pronto; falta rodar a migração 001 no Supabase antes do merge) Tornar multi-cliente: **um banco só** (coluna de cliente em `leads`/`vouchers`), **um projeto Vercel por ótica**, um arquivo de configuração por cliente escolhido por variável de ambiente.
-4. 🔧 (`CRON_SECRET` e guia `docs/PLANILHA-VENDAS.md` prontos; falta conta de serviço + planilha real) Ligar e testar a planilha de vendas com uma planilha real + `CRON_SECRET` (leitura diária).
+3. ✅ (03/12: migração 001 rodada, PR #1 publicado) Multi-cliente: **um banco só** (coluna de cliente em `leads`/`vouchers`), **um projeto Vercel por ótica**, um arquivo de configuração por cliente escolhido por variável de ambiente.
+4. 🔧 (`CRON_SECRET`, `CLIENTE` e `SITE_URL` já na Vercel; guia `docs/PLANILHA-VENDAS.md`; falta conta de serviço + planilha real) Ligar e testar a planilha de vendas com uma planilha real + `CRON_SECRET` (leitura diária).
 5. 🔧 (texto do modelo em `docs/WHATSAPP-MODELO.md`; falta cadastrar e aprovar na Meta) Deixar o envio automático do WhatsApp pronto (texto do modelo para aprovar na Meta).
-6. Limpar dados de teste (`supabase/manutencao/limpar_testes_modelo.sql`, só com OK do Ernandes).
+6. ✅ Dados de teste apagados em 03/12 (`supabase/manutencao/limpar_testes_modelo.sql`).
 
 **Fase 2 — Ótica piloto (a definir)**
 7. Personalizar (nome, cores, logo, lojas + WhatsApp, depoimentos, ofertas) e ligar domínio próprio.
