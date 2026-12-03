@@ -50,7 +50,7 @@ Nunca colar valores de chaves no chat.
 
 **Fase 1 — Fechar o modelo**
 1. ✅ Código no GitHub.
-2. Conectar o projeto da Vercel ao repositório (deploy automático a cada alteração).
+2. ✅ Projeto da Vercel conectado ao repositório (deploy automático a cada alteração em `main`).
 3. Tornar multi-cliente: **um banco só** (coluna de cliente em `leads`/`vouchers`), **um projeto Vercel por ótica**, um arquivo de configuração por cliente escolhido por variável de ambiente.
 4. Ligar e testar a planilha de vendas com uma planilha real + `CRON_SECRET` (leitura diária).
 5. Deixar o envio automático do WhatsApp pronto (texto do modelo para aprovar na Meta).
