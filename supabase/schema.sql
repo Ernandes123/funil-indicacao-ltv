@@ -1,10 +1,13 @@
--- Funil de Indicação LTV — rode uma vez no SQL Editor do Supabase
+-- Funil de Indicação LTV — rode uma vez no SQL Editor do Supabase (banco novo)
+-- Um banco só para todas as óticas: a coluna "cliente" guarda o id de config/clientes/.
+-- Banco que já existia antes do multi-cliente: rode supabase/migracoes/001_multi_cliente.sql.
 
 create table if not exists leads (
   id uuid primary key default gen_random_uuid(),
+  cliente text not null,                  -- id da ótica (variável CLIENTE)
   created_at timestamptz not null default now(),
   nome text not null,
-  telefone text not null unique,          -- só dígitos, com 55
+  telefone text not null,                 -- só dígitos, com 55 (único por ótica)
   email text,
   loja text,
   codigo text not null unique,            -- link único: /i/CODIGO
@@ -16,9 +19,12 @@ create table if not exists leads (
   rastreio jsonb not null default '{}'::jsonb
 );
 create index if not exists leads_indicado_por_idx on leads(indicado_por);
+create unique index if not exists leads_cliente_telefone_key on leads (cliente, telefone);
+create index if not exists leads_cliente_criado_idx on leads (cliente, created_at desc);
 
 create table if not exists vouchers (
   id uuid primary key default gen_random_uuid(),
+  cliente text not null,
   created_at timestamptz not null default now(),
   codigo text not null unique,
   lead_id uuid not null references leads(id),             -- quem indicou (ganha)
@@ -29,6 +35,7 @@ create table if not exists vouchers (
   usado_em timestamptz,
   notificado_em timestamptz
 );
+create index if not exists vouchers_cliente_criado_idx on vouchers (cliente, created_at desc);
 
 -- O site usa a service role key só no servidor; ninguém acessa as tabelas pelo navegador.
 alter table leads enable row level security;

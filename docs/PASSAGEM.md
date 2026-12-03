@@ -11,8 +11,8 @@ Produto da LTV Company para óticas clientes: landing page de oferta + sistema d
 | Painel | https://funil-indicacao-ltv.vercel.app/painel (senha = variável `PAINEL_SENHA`) |
 | Hospedagem | Vercel, time **LTV COMPANY** (`team_vkFeW1jbHPSX12buhPXg7eE5`), projeto `funil-indicacao-ltv` (`prj_U0pXMEfPFzAWpLEuacEpUlJysqWQ`) |
 | Banco | Supabase, organização **LTV Company 01**, projeto `funil-indicacao-ltv` (ref `civaqitbcebzwjbuzwps`, região us-east-1) |
-| Configuração da ótica | `config/otica.ts` (nome, cores, ofertas, lojas, depoimentos, FAQ, GTM/Pixel) |
-| Estrutura do banco | `supabase/schema.sql` (tabelas `leads` e `vouchers`) |
+| Configuração da ótica | `config/clientes/<id>.ts`, escolhida pela variável `CLIENTE` (padrão `modelo`); passo a passo em `docs/NOVO-CLIENTE.md` |
+| Estrutura do banco | `supabase/schema.sql` (tabelas `leads` e `vouchers`, coluna `cliente`); migração `supabase/migracoes/001_multi_cliente.sql` |
 | Guia técnico | `LEIA-ME.md` |
 
 ## Como funciona
@@ -51,10 +51,10 @@ Nunca colar valores de chaves no chat.
 **Fase 1 — Fechar o modelo**
 1. ✅ Código no GitHub.
 2. ✅ Projeto da Vercel conectado ao repositório (deploy automático a cada alteração em `main`).
-3. Tornar multi-cliente: **um banco só** (coluna de cliente em `leads`/`vouchers`), **um projeto Vercel por ótica**, um arquivo de configuração por cliente escolhido por variável de ambiente.
-4. Ligar e testar a planilha de vendas com uma planilha real + `CRON_SECRET` (leitura diária).
-5. Deixar o envio automático do WhatsApp pronto (texto do modelo para aprovar na Meta).
-6. Limpar dados de teste.
+3. 🔧 (código pronto; falta rodar a migração 001 no Supabase antes do merge) Tornar multi-cliente: **um banco só** (coluna de cliente em `leads`/`vouchers`), **um projeto Vercel por ótica**, um arquivo de configuração por cliente escolhido por variável de ambiente.
+4. 🔧 (`CRON_SECRET` e guia `docs/PLANILHA-VENDAS.md` prontos; falta conta de serviço + planilha real) Ligar e testar a planilha de vendas com uma planilha real + `CRON_SECRET` (leitura diária).
+5. 🔧 (texto do modelo em `docs/WHATSAPP-MODELO.md`; falta cadastrar e aprovar na Meta) Deixar o envio automático do WhatsApp pronto (texto do modelo para aprovar na Meta).
+6. Limpar dados de teste (`supabase/manutencao/limpar_testes_modelo.sql`, só com OK do Ernandes).
 
 **Fase 2 — Ótica piloto (a definir)**
 7. Personalizar (nome, cores, logo, lojas + WhatsApp, depoimentos, ofertas) e ligar domínio próprio.

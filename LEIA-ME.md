@@ -12,14 +12,13 @@ Três páginas + painel:
 
 **Regra da recompensa:** quando o indicado compra, o indicador ganha um voucher de 20% para a próxima compra, válido por 90 dias, não cumulativo, sem limite de indicações. Um telefone só se cadastra uma vez, vale o primeiro link e ninguém indica a si mesmo. A compra só conta se for depois do cadastro do indicado.
 
-## 1. Personalizar para o cliente
+## 1. Personalizar para o cliente (multi-cliente)
 
-Edite só `config/otica.ts`: nome, cores, logo (coloque em `/public`), ofertas, lojas com WhatsApp, depoimentos, FAQ, GTM e Pixel.
+Cada ótica tem um arquivo em `config/clientes/<id>.ts` (nome, cores, logo em `/public`, ofertas, lojas com WhatsApp, depoimentos, FAQ, GTM e Pixel), registrado em `config/clientes/index.ts`. Cada projeto da Vercel escolhe o seu pela variável `CLIENTE`. Todas as óticas usam o mesmo banco, separadas pela coluna `cliente`. Passo a passo: `docs/NOVO-CLIENTE.md`.
 
-## 2. Banco de dados (Supabase) — a ótica ou a LTV cria
+## 2. Banco de dados (Supabase) — um só da LTV para todas as óticas
 
-1. Crie um projeto em supabase.com.
-2. Em **SQL Editor**, cole e rode `supabase/schema.sql`.
+1. Banco novo: em **SQL Editor**, cole e rode `supabase/schema.sql`. Banco que já existia antes do multi-cliente: rode `supabase/migracoes/001_multi_cliente.sql`.
 3. Em **Project Settings → API**, copie a *Project URL* e a *service_role key*.
 
 ## 3. Publicar (Vercel)
@@ -28,6 +27,7 @@ Importe a pasta como projeto e preencha as variáveis em **Settings → Environm
 
 | Variável | Obrigatória | O que é |
 |---|---|---|
+| `CLIENTE` | sim | id da ótica em `config/clientes/` (padrão `modelo`) |
 | `SUPABASE_URL` | sim | Project URL do Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | sim | service_role key (fica só no servidor) |
 | `PAINEL_SENHA` | sim | senha do painel da ótica |
@@ -43,6 +43,8 @@ Sem as variáveis do Supabase o site roda em **modo demonstração** (senha do p
 
 ## 4. Ligar a planilha de vendas (Google Sheets)
 
+Detalhes e teste de ponta a ponta: `docs/PLANILHA-VENDAS.md`.
+
 1. No Google Cloud Console, crie um projeto, ative a **Google Sheets API** e crie uma **conta de serviço** com uma chave JSON.
 2. Compartilhe a planilha de vendas com o e-mail da conta de serviço como **Leitor**.
 3. A aba `Vendas` precisa ter uma coluna com "WhatsApp", "Telefone" ou "Celular" no cabeçalho, e de preferência uma coluna "Data".
@@ -55,8 +57,7 @@ Sem a API, o painel mostra **"Avisar no WhatsApp"**, que abre a conversa com a m
 
 Com a API oficial da Meta (Cloud API):
 1. Conta empresarial verificada + número dedicado.
-2. Crie um modelo em português (`pt_BR`) com 4 variáveis, por exemplo:
-   > Oi, {{1}}! Um amigo que você indicou comprou na nossa ótica. Você ganhou {{2}}% de desconto na sua próxima compra. Código: {{3}}. Válido até {{4}}, não cumulativo com outras promoções.
+2. Crie o modelo `voucher_indicacao` em português (`pt_BR`) com 4 variáveis ({{1}} nome, {{2}} percentual, {{3}} código, {{4}} validade). Texto pronto e exemplos: `docs/WHATSAPP-MODELO.md`.
 3. Após a aprovação, preencha `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` e `WHATSAPP_TEMPLATE_VOUCHER` (nome do modelo). O voucher passa a ser avisado sozinho.
 
 ## Rotina da loja
