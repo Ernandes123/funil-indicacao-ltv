@@ -26,6 +26,13 @@ test("lê datas da planilha", () => {
   assert.equal(lerData("abc"), null);
 });
 
+test("data da planilha mostra o mesmo dia no fuso de Brasília", () => {
+  const br = (d: Date | null) => d?.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  assert.equal(br(lerData(46359)), "03/12/2026");
+  assert.equal(br(lerData("03/12/2026")), "03/12/2026");
+  assert.equal(br(lerData("2026-12-03")), "03/12/2026");
+});
+
 test("acha o cabeçalho e as colunas da aba Vendas", () => {
   const v = linhasParaVendas([
     ["Vendas de dezembro"],
@@ -44,12 +51,14 @@ test("só conta compra depois do cadastro", () => {
     { id: "1", telefone: "5581988880000", created_at: "2026-12-01T15:00:00Z", status: "cadastrado" },
     { id: "2", telefone: "5581977770000", created_at: "2026-12-10T15:00:00Z", status: "cadastrado" },
     { id: "3", telefone: "5581966660000", created_at: "2026-12-01T15:00:00Z", status: "comprou" },
+    { id: "4", telefone: "5581955550000", created_at: "2026-12-03T22:19:00Z", status: "cadastrado" }, // cadastro às 19h19 de Brasília
   ];
   const vendas = [
+    { telefone: "81955550000", data: lerData("03/12/2026") }, // venda no mesmo dia, sem hora → conta
     { telefone: "81 8888-0000", data: new Date("2026-12-02T00:00:00Z") }, // sem o 9, depois do cadastro → conta
     { telefone: "81977770000", data: new Date("2026-11-20T00:00:00Z") }, // antes do cadastro → não conta
     { telefone: "81966660000", data: null }, // já comprou → ignora
   ];
   const r = comprasQualificadas(leads, vendas);
-  assert.deepEqual(r.map((x) => x.lead.id), ["1"]);
+  assert.deepEqual(r.map((x) => x.lead.id), ["1", "4"]);
 });
