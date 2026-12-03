@@ -43,22 +43,30 @@ export function gerarCodigoVoucher(percentual: number): string {
   return `VALE${percentual}-${aleatorio(6)}`;
 }
 
+const MEIO_DIA = 12 * 3600000;
+
 export function somarDias(data: Date, dias: number): Date {
   return new Date(data.getTime() + dias * 86400000);
 }
 
-/** Lê datas comuns de planilha: 25/12/2026, 25/12/26, 2026-12-25, serial do Sheets. */
+/**
+ * Lê datas comuns de planilha: 25/12/2026, 25/12/26, 2026-12-25, serial do Sheets.
+ * Data sem hora vira 12:00 UTC (9h em Brasília), para não cair no dia anterior ao mostrar no fuso do Brasil.
+ */
 export function lerData(valor: unknown): Date | null {
   if (valor === null || valor === undefined || valor === "") return null;
-  if (typeof valor === "number") return new Date(Date.UTC(1899, 11, 30) + valor * 86400000);
+  if (typeof valor === "number") {
+    const ms = Date.UTC(1899, 11, 30) + valor * 86400000;
+    return new Date(Number.isInteger(valor) ? ms + MEIO_DIA : ms);
+  }
   const s = String(valor).trim();
   let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
   if (m) {
     const ano = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
-    return new Date(Date.UTC(ano, Number(m[2]) - 1, Number(m[1])));
+    return new Date(Date.UTC(ano, Number(m[2]) - 1, Number(m[1]), 12));
   }
   m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (m) return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  if (m) return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12));
   return null;
 }
 
