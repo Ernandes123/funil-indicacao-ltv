@@ -22,14 +22,21 @@ export function linkAvisoManual(indicador: Lead, indicado: Lead | undefined, v: 
  * Envio automático pela API oficial (WhatsApp Cloud API).
  * Só roda se WHATSAPP_TOKEN, WHATSAPP_PHONE_ID e WHATSAPP_TEMPLATE_VOUCHER estiverem configurados.
  * O modelo aprovado na Meta deve ter 4 variáveis: {{1}} nome, {{2}} percentual, {{3}} código, {{4}} validade.
+ * Texto pronto para enviar à Meta: docs/WHATSAPP-MODELO.md.
  */
+export function whatsappAutomatico() {
+  return Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_ID && process.env.WHATSAPP_TEMPLATE_VOUCHER);
+}
+
 export async function avisarVoucher(indicador: Lead, _indicado: Lead, v: Voucher): Promise<boolean> {
   const token = process.env.WHATSAPP_TOKEN;
   const phoneId = process.env.WHATSAPP_PHONE_ID;
   const template = process.env.WHATSAPP_TEMPLATE_VOUCHER;
   if (!token || !phoneId || !template) return false;
+  const versao = process.env.WHATSAPP_API_VERSION || "v23.0";
+  const idioma = process.env.WHATSAPP_TEMPLATE_IDIOMA || "pt_BR";
   try {
-    const r = await fetch(`https://graph.facebook.com/v23.0/${phoneId}/messages`, {
+    const r = await fetch(`https://graph.facebook.com/${versao}/${phoneId}/messages`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -38,7 +45,7 @@ export async function avisarVoucher(indicador: Lead, _indicado: Lead, v: Voucher
         type: "template",
         template: {
           name: template,
-          language: { code: "pt_BR" },
+          language: { code: idioma },
           components: [
             {
               type: "body",
