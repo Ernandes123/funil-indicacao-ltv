@@ -20,6 +20,7 @@ Venda sem data conta. Venda com data anterior ao cadastro (com 1 dia de tolerân
    - `GOOGLE_SHEET_ID`: o trecho da URL entre `/d/` e `/edit`
    - `GOOGLE_SHEET_TAB`: nome da aba, se não for `Vendas`
    - `GOOGLE_SERVICE_ACCOUNT_JSON`: o conteúdo inteiro do arquivo JSON (marque como *Sensitive*)
+   - Se o campo da Vercel não aceitar colar o JSON (várias linhas), use no lugar duas variáveis: `GOOGLE_CLIENT_EMAIL` (o e-mail da conta de serviço) e `GOOGLE_PRIVATE_KEY` (só o texto entre aspas do campo `private_key` do arquivo, que é uma linha só).
 4. Faça um **Redeploy** e clique em **"Ler planilha de vendas agora"** no painel. A mensagem verde mostra quantas vendas foram lidas e quantos vouchers saíram.
 
 Nunca cole o JSON nem as chaves no chat.
