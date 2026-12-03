@@ -21,9 +21,14 @@ export function credencialGoogle(): { email: string; chave: string } | null {
   return null;
 }
 
-/** Aceita a chave com quebras reais, com "\\n" literais ou colada entre aspas. */
+/**
+ * Aceita a chave com quebras reais ou com "\\n" literais, e até a linha inteira do .json
+ * colada ("private_key": "-----BEGIN ...", com aspas e vírgula): pega só o trecho da chave.
+ */
 export function normalizarChave(k: string): string {
-  return k.trim().replace(/^"|"$/g, "").replace(/\\n/g, "\n");
+  const t = k.replace(/\\n/g, "\n");
+  const m = t.match(/-----BEGIN PRIVATE KEY-----[\s\S]*?-----END PRIVATE KEY-----/);
+  return m ? m[0] + "\n" : t.trim();
 }
 
 export function planilhaConfigurada() {
