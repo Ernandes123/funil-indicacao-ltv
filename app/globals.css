@@ -155,10 +155,10 @@ details p{margin:10px 0 0;color:#4a555e}
 .produto{background:#fff;border:1px solid #ebe7de;border-radius:20px;padding:18px 18px 22px;text-align:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .produto:hover{transform:translateY(-6px);box-shadow:0 26px 44px -20px rgba(0,0,0,.22)}
 .produto{display:flex;flex-direction:column}
-.carrossel{position:relative;aspect-ratio:1/1;border-radius:14px;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--destaque) 16%,#fff),#f6f4ef 70%);overflow:hidden;margin-bottom:14px;touch-action:pan-y}
+.carrossel{position:relative;aspect-ratio:1/1;border-radius:14px;background:#fff;border:1px solid #f0ede6;overflow:hidden;margin-bottom:14px;touch-action:pan-y}
 .carrossel-trilho{display:flex;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .carrossel-item{flex:0 0 100%;height:100%;display:grid;place-items:center}
-.carrossel-item img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .5s;user-select:none}
+.carrossel-item img{width:100%;height:100%;object-fit:contain;padding:4px;mix-blend-mode:multiply;transition:transform .5s;user-select:none}
 .produto:hover .carrossel-item img{transform:scale(1.05)}
 .carrossel-seta{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--primaria);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);opacity:0;transition:opacity .25s;display:grid;place-items:center;padding:0 0 3px}
 .carrossel-seta.esq{left:8px}.carrossel-seta.dir{right:8px}
