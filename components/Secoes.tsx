@@ -165,7 +165,7 @@ export function FaixaVoucher() {
   );
 }
 
-function Fachada() {
+export function Fachada() {
   const vitrines = [0, 1, 2];
   return (
     <svg className="fachada" viewBox="0 0 800 460" role="img" aria-label={`Ilustração da fachada da ${otica.nome}`}>
@@ -240,6 +240,12 @@ export function Lojas() {
           ) : (
             <Fachada />
           )}
+          {otica.quemSomos?.desde && (
+            <div className="selo-desde" aria-label={`Desde ${otica.quemSomos.desde}`}>
+              <small>DESDE</small>
+              <b>{otica.quemSomos.desde}</b>
+            </div>
+          )}
         </div>
         <div className="grade2">
           {otica.lojas.map((l, i) => (
@@ -259,13 +265,41 @@ export function Lojas() {
   );
 }
 
-export function Faq() {
+export function QuemSomos() {
+  const q = otica.quemSomos;
+  if (!q?.texto) return null;
+  const av = q.avaliacoes ?? [];
+  return (
+    <section className="bloco">
+      <div className={`container quem${av.length ? "" : " sem-av"}`}>
+        <div className="revelar">
+          <span className="rotulo esq">Quem somos</span>
+          <h2 className="esq">{otica.nome}</h2>
+          <p className="quem-txt">{q.texto}</p>
+        </div>
+        {av.length > 0 && (
+          <div className="avaliacoes revelar">
+            {av.map((a) => (
+              <div className="avaliacao" key={a.fonte + a.detalhe}>
+                <b>{a.nota}</b>
+                <span className="estrelas">★★★★★</span>
+                <small>{a.fonte} · {a.detalhe}</small>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function Faq({ itens = otica.faq }: { itens?: { p: string; r: string }[] }) {
   return (
     <section className="bloco">
       <div className="container estreito">
         <span className="rotulo revelar">Dúvidas</span>
         <h2 className="revelar">Perguntas frequentes</h2>
-        {otica.faq.map((f) => (
+        {itens.map((f) => (
           <details className="revelar" key={f.p}>
             <summary>{f.p}</summary>
             <p>{f.r}</p>
@@ -282,6 +316,7 @@ export function Rodape() {
       <div className="container">
         <a href="/regulamento">Regulamento</a>
         <a href="/privacidade">Política de privacidade</a>
+        <a href="#" className="topo-link">↑ Voltar ao topo</a>
         <p style={{ margin: "12px 0 0" }}>© {new Date().getFullYear()} {otica.nome}. Todos os direitos reservados.</p>
       </div>
     </footer>

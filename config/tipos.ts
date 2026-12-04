@@ -18,7 +18,10 @@ export type Otica = {
   numeros?: { valor: string; rotulo: string }[];
   vitrine?: { titulo: string; texto: string; imagens: string[] }[];
   lentes?: { titulo: string; texto: string }[];
-  fotosLoja?: string[]; // fotos reais da fachada/loja em /public; vazio = ilustração com o nome da ótica
+  fotosLoja?: string[];
+  // Página de confirmação (obrigado). Tudo opcional: o que ficar vazio não aparece.
+  quemSomos?: { texto: string; desde?: string; avaliacoes?: { fonte: string; nota: string; detalhe: string }[] };
+  faqObrigado?: { p: string; r: string }[]; // fotos reais da fachada/loja em /public; vazio = ilustração com o nome da ótica
   depoimentos: { nome: string; loja: string; texto: string }[];
   faq: { p: string; r: string }[];
 };

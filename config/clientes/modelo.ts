@@ -82,6 +82,21 @@ export const modelo: Otica = {
 
   fotosLoja: [], // ex.: ["/lojas/fachada.jpg", "/lojas/interior.jpg"]
 
+  // Página de confirmação. "desde" e "avaliacoes" só com dados reais da ótica (vazio = não aparece).
+  quemSomos: {
+    texto: "Somos uma ótica de Caruaru focada em atendimento próximo: exame de vista, armações modernas e lentes de qualidade, com o óculos pronto em até 1 hora.",
+    desde: "2015", // EXEMPLO da demonstração
+    avaliacoes: [
+      // ex.: { fonte: "Google", nota: "4,9", detalhe: "Loja Centro · 320 avaliações" },
+    ],
+  },
+  faqObrigado: [
+    { p: "Quando vou receber o contato?", r: "Em instantes a loja chama você no WhatsApp, em horário comercial." },
+    { p: "O que preciso levar?", r: "Um documento com foto. Se usa óculos, leve o atual e a receita, se tiver." },
+    { p: "Posso remarcar?", r: "Pode sim. É só responder a mensagem da loja no WhatsApp." },
+    { p: "Como funciona o meu link de indicação?", r: "Cada amigo que comprar pelo seu link libera 20% de desconto na sua próxima compra. Sem limite." },
+  ],
+
   depoimentos: [
     { nome: "Maria S.", loja: "Loja Centro", texto: "Saí com meu óculos pronto no mesmo dia. Atendimento excelente!" },
     { nome: "João P.", loja: "Loja Shopping", texto: "Preço justo e lente de qualidade. Já indiquei para minha família." },
