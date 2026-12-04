@@ -1,4 +1,5 @@
 import { otica } from "@/config/otica";
+import CarrosselProduto from "./CarrosselProduto";
 
 export function FaixaVagas() {
   const e = otica.escassez;
@@ -142,13 +143,10 @@ export function Vitrine() {
         <div className="vitrine">
           {v.map((c, i) => (
             <div className="produto revelar" style={{ transitionDelay: `${i * 90}ms` }} key={c.titulo}>
-              <div className={`produto-img n${Math.min(c.imagens.length, 3)}`}>
-                {c.imagens.map((src, k) => (
-                  <img key={src} src={src} alt={`${c.titulo} modelo ${k + 1}`} loading="lazy" style={{ animationDelay: `${k * 4 + i * 0.7}s` }} />
-                ))}
-              </div>
+              <CarrosselProduto titulo={c.titulo} imagens={c.imagens} atraso={i * 700} />
               <h3>{c.titulo}</h3>
               <p>{c.texto}</p>
+              <a className="botao produto-cta" href="#voucher">{otica.ofertaPrincipal.cta}</a>
             </div>
           ))}
         </div>
