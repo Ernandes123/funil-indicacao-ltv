@@ -29,7 +29,7 @@ export default async function Obrigado({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <Topo />
+      <Topo cta={false} />
       <section className="obrigado">
         <div className="aurora clara" aria-hidden="true"><span /><span /><span /></div>
         <div className="container obrigado-grade">

@@ -4,7 +4,7 @@ import { Rodape, Topo } from "@/components/Secoes";
 export default function Privacidade() {
   return (
     <>
-      <Topo />
+      <Topo cta={false} />
       <main className="container estreito" style={{ padding: "40px 20px" }}>
         <h1>Política de privacidade</h1>
         <p>A {otica.nome} coleta nome, WhatsApp, e-mail (opcional) e loja de preferência para entrar em contato sobre a oferta solicitada e para administrar o programa de indicação.</p>
