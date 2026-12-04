@@ -81,8 +81,15 @@ export const modelo: Otica = {
     { titulo: "Filtro de luz azul", texto: "Mais conforto para quem passa o dia no computador e no celular." },
   ],
 
-  fotosLoja: [],
-  fotoDestaque: "", // ex.: "/fotos/destaque.jpg" (foto com fundo claro, pessoa à direita) // ex.: ["/lojas/fachada.jpg", "/lojas/interior.jpg"]
+  fotosLoja: [], // ex.: ["/lojas/fachada.jpg", "/lojas/interior.jpg"]
+
+  // Fotos da campanha (recortadas, fundo transparente), em public/fotos.
+  fotos: {
+    topo: "/fotos/moca-aponta.webp",
+    formulario: "/fotos/moca-oculos.webp",
+    obrigado: "/fotos/moca-pensa.webp",
+    quemSomos: "/fotos/moca-bracos.webp",
+  },
 
   // Página de confirmação. "desde" e "avaliacoes" só com dados reais da ótica (vazio = não aparece).
   quemSomos: {

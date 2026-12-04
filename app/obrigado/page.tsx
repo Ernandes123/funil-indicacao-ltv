@@ -53,30 +53,37 @@ export default async function Obrigado({ searchParams }: { searchParams: Promise
               <svg viewBox="0 0 60 60" width="52" height="52" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 8c26 2 34 18 30 42" /><path d="M30 40l12 12 10-16" /></svg>
             </div>
           </div>
-          <div className="celular entrar" style={{ animationDelay: "250ms" }} aria-hidden="true">
-            <div className="celular-tela">
-              <div className="celular-topo">
-                <span className="avatar-wa">{primeiro.charAt(0)}</span>
-                <span><b>Seu amigo</b><small>online</small></span>
-              </div>
-              <div className="chat">
-                <div className="balao eu">
-                  {mensagem.split("\n").map((linha, i) => (
-                    <span className="linha-wa" key={i}>
-                      {linha.includes(link) ? (
-                        <>📲 <span className="link-wa">{link}</span></>
-                      ) : (
-                        linha.split("*").map((t, k) => (k % 2 ? <b key={k}>{t}</b> : t))
-                      )}
-                      {!linha && "\u00a0"}
-                    </span>
-                  ))}
+          {otica.fotos?.obrigado ? (
+            <div className="obrigado-foto entrar" style={{ animationDelay: "250ms" }}>
+              <span className="halo" aria-hidden="true" />
+              <img src={otica.fotos.obrigado} alt="" />
+            </div>
+          ) : (
+            <div className="celular entrar" style={{ animationDelay: "250ms" }} aria-hidden="true">
+              <div className="celular-tela">
+                <div className="celular-topo">
+                  <span className="avatar-wa">{primeiro.charAt(0)}</span>
+                  <span><b>Seu amigo</b><small>online</small></span>
                 </div>
-                <div className="balao ele digitando"><i /><i /><i /></div>
-                <div className="balao ele resposta">Opa, vou entrar agora! 😍</div>
+                <div className="chat">
+                  <div className="balao eu">
+                    {mensagem.split("\n").map((linha, i) => (
+                      <span className="linha-wa" key={i}>
+                        {linha.includes(link) ? (
+                          <>📲 <span className="link-wa">{link}</span></>
+                        ) : (
+                          linha.split("*").map((t, k) => (k % 2 ? <b key={k}>{t}</b> : t))
+                        )}
+                        {!linha && "\u00a0"}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="balao ele digitando"><i /><i /><i /></div>
+                  <div className="balao ele resposta">Opa, vou entrar agora! 😍</div>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
         <div className="container compartilhar entrar" style={{ animationDelay: "500ms" }}>
           <CompartilharLink link={link} mensagem={mensagem} />
