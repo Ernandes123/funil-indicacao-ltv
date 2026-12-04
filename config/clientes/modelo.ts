@@ -21,6 +21,14 @@ export const modelo: Otica = {
   gtmId: "",   // ex.: "GTM-XXXXXXX"
   pixelId: "", // ex.: "123456789012345"
 
+  // Faixa no topo do site + destaque ao lado do botão "Quero meu voucher".
+  // {vagas} é trocado pelo número. Use um número real (vagas = 0 esconde a faixa).
+  escassez: {
+    vagas: 17,
+    faixa: "{vagas} vagas limitadas",
+    destaqueBotao: "Desconto para usar na loja",
+  },
+
   // Oferta de quem chega pelo anúncio
   ofertaPrincipal: {
     selo: "Vouchers limitados",
@@ -48,6 +56,45 @@ export const modelo: Otica = {
   lojas: [
     { nome: "Loja Centro", endereco: "Rua Exemplo, 100 - Centro", whatsapp: "5581999990001" },
     { nome: "Loja Shopping", endereco: "Shopping Exemplo, piso L1", whatsapp: "5581999990002" },
+  ],
+
+  // Números da ótica. EXEMPLO da demonstração: para cliente real, use só números verdadeiros.
+  numeros: [
+    { valor: "+800", rotulo: "modelos de armação" },
+    { valor: "2", rotulo: "lojas para te atender" },
+    { valor: "1h", rotulo: "para o óculos ficar pronto" },
+  ],
+
+  // Vitrine de óculos. Imagens em /public/img (ilustrações da LTV; troque por fotos reais da ótica).
+  vitrine: [
+    { titulo: "Óculos de grau", texto: "Precisão e estilo para enxergar bem todos os dias.", imagens: ["/img/grau-1.svg", "/img/grau-2.svg"] },
+    { titulo: "Óculos de sol", texto: "Proteção UV com design moderno para qualquer ocasião.", imagens: ["/img/sol-1.svg", "/img/sol-2.svg"] },
+    { titulo: "Clip-on", texto: "Um óculos de grau que vira óculos de sol em segundos.", imagens: ["/img/clipon-1.svg", "/img/clipon-2.svg"] },
+    { titulo: "Infantil", texto: "Armações leves, coloridas e resistentes para os pequenos.", imagens: ["/img/infantil-1.svg", "/img/infantil-2.svg"] },
+  ],
+
+  lentes: [
+    { titulo: "Monofocais", texto: "Para miopia, hipermetropia ou astigmatismo: corrigem a visão de perto ou de longe." },
+    { titulo: "Multifocais", texto: "Visão nítida em todas as distâncias, sem precisar trocar de óculos." },
+    { titulo: "Antirreflexo", texto: "Menos reflexo e cansaço nas telas e ao dirigir à noite." },
+    { titulo: "Filtro de luz azul", texto: "Mais conforto para quem passa o dia no computador e no celular." },
+  ],
+
+  fotosLoja: [], // ex.: ["/lojas/fachada.jpg", "/lojas/interior.jpg"]
+
+  // Página de confirmação. "desde" e "avaliacoes" só com dados reais da ótica (vazio = não aparece).
+  quemSomos: {
+    texto: "Somos uma ótica de Caruaru focada em atendimento próximo: exame de vista, armações modernas e lentes de qualidade, com o óculos pronto em até 1 hora.",
+    desde: "2015", // EXEMPLO da demonstração
+    avaliacoes: [
+      // ex.: { fonte: "Google", nota: "4,9", detalhe: "Loja Centro · 320 avaliações" },
+    ],
+  },
+  faqObrigado: [
+    { p: "Quando vou receber o contato?", r: "Em instantes a loja chama você no WhatsApp, em horário comercial." },
+    { p: "O que preciso levar?", r: "Um documento com foto. Se usa óculos, leve o atual e a receita, se tiver." },
+    { p: "Posso remarcar?", r: "Pode sim. É só responder a mensagem da loja no WhatsApp." },
+    { p: "Como funciona o meu link de indicação?", r: "Cada amigo que comprar pelo seu link libera 20% de desconto na sua próxima compra. Sem limite." },
   ],
 
   depoimentos: [

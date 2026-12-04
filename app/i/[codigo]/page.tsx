@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import { otica } from "@/config/otica";
 import { banco } from "@/nucleo/db";
 import LeadForm from "@/components/LeadForm";
-import { Depoimentos, Faq, Lojas, nomesLojas, Rodape, Topo } from "@/components/Secoes";
+import Animacoes from "@/components/Animacoes";
+import { Depoimentos, FaixaVagas, Faq, Lentes, Lojas, nomesLojas, Numeros, Rodape, SeloVagas, Topo, Vitrine } from "@/components/Secoes";
 
 export const dynamic = "force-dynamic";
 
@@ -14,30 +15,37 @@ export default async function PaginaIndicado({ params }: { params: Promise<{ cod
   const o = otica.ofertaIndicado;
   return (
     <>
+      <FaixaVagas />
       <Topo />
       <section className="hero">
+        <div className="aurora" aria-hidden="true"><span /><span /><span /></div>
         <div className="container">
-          <div>
-            <span className="selo">Você chegou por indicação de {primeiro}</span>
-            <h1>{o.titulo}</h1>
-            <p className="sub">{o.subtitulo}</p>
+          <div className="hero-txt">
+            <span className="selo entrar">Você chegou por indicação de {primeiro}</span>
+            <h1 className="entrar" style={{ animationDelay: "90ms" }}>{o.titulo}</h1>
+            <p className="sub entrar" style={{ animationDelay: "180ms" }}>{o.subtitulo}</p>
             <ul className="beneficios">
               {otica.ofertaPrincipal.beneficios.map((b) => (
-                <li key={b}>{b}</li>
+                <li className="entrar" style={{ animationDelay: "270ms" }} key={b}>{b}</li>
               ))}
             </ul>
           </div>
-          <div className="cartao" id="voucher">
+          <div className="cartao entrar" style={{ animationDelay: "200ms" }} id="voucher">
             <h2>Garanta sua condição</h2>
             <p className="leve">Preencha e a loja chama você no WhatsApp para agendar.</p>
-            <LeadForm lojas={nomesLojas} cta={o.cta} refCodigo={indicador.codigo} />
+            <SeloVagas />
+            <LeadForm lojas={nomesLojas} cta={o.cta} refCodigo={indicador.codigo} destaque={otica.escassez?.destaqueBotao} />
           </div>
         </div>
       </section>
+      <Numeros />
+      <Vitrine />
+      <Lentes />
       <Depoimentos />
       <Lojas />
       <Faq />
       <Rodape />
+      <Animacoes />
     </>
   );
 }
