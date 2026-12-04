@@ -51,10 +51,12 @@ export function Topo({ cta = true }: { cta?: boolean }) {
 }
 
 export function FotoDestaque({ variante = "topo" }: { variante?: "topo" | "form" }) {
-  if (otica.fotoDestaque) {
+  const foto = variante === "topo" ? otica.fotos?.topo : otica.fotos?.formulario;
+  if (foto) {
     return (
-      <div className={`foto-destaque v-${variante}`}>
-        <img src={otica.fotoDestaque} alt="" />
+      <div className={`foto-recorte v-${variante}`}>
+        <span className="halo" aria-hidden="true" />
+        <img src={foto} alt="Cliente usando óculos" fetchPriority={variante === "topo" ? "high" : "auto"} loading={variante === "topo" ? "eager" : "lazy"} />
       </div>
     );
   }
@@ -303,14 +305,20 @@ export function QuemSomos() {
   const q = otica.quemSomos;
   if (!q?.texto) return null;
   const av = q.avaliacoes ?? [];
+  const foto = otica.fotos?.quemSomos;
   return (
-    <section className="bloco">
-      <div className={`container quem${av.length ? "" : " sem-av"}`}>
+    <section className="bloco quem-bloco">
+      <div className={`container quem${av.length || foto ? "" : " sem-av"}`}>
         <div className="revelar">
           <span className="rotulo esq">Quem somos</span>
           <h2 className="esq">{otica.nome}</h2>
           <p className="quem-txt">{q.texto}</p>
         </div>
+        {foto && (
+          <div className="quem-foto revelar">
+            <img src={foto} alt="" loading="lazy" />
+          </div>
+        )}
         {av.length > 0 && (
           <div className="avaliacoes revelar">
             {av.map((a) => (

@@ -19,8 +19,8 @@ export type Otica = {
   vitrine?: { titulo: string; texto: string; imagens: string[] }[];
   lentes?: { titulo: string; texto: string }[];
   fotosLoja?: string[];
-  // Foto de destaque (ex.: moça de óculos), usada no topo e ao lado do formulário no fim. Vazio = vitrine de óculos animada.
-  fotoDestaque?: string;
+  // Fotos recortadas (PNG/WebP com fundo transparente) em /public. Vazio = colagem de óculos (topo/formulário) ou nada.
+  fotos?: { topo?: string; formulario?: string; obrigado?: string; quemSomos?: string };
   // Página de confirmação (obrigado). Tudo opcional: o que ficar vazio não aparece.
   quemSomos?: { texto: string; desde?: string; avaliacoes?: { fonte: string; nota: string; detalhe: string }[] };
   faqObrigado?: { p: string; r: string }[]; // fotos reais da fachada/loja em /public; vazio = ilustração com o nome da ótica
