@@ -1,7 +1,7 @@
 import { otica } from "@/config/otica";
 import LeadForm from "@/components/LeadForm";
 import Animacoes from "@/components/Animacoes";
-import { Depoimentos, FaixaVagas, FaixaVoucher, Faq, Lentes, Lojas, nomesLojas, Numeros, Rodape, SeloVagas, Topo, Vitrine } from "@/components/Secoes";
+import { Depoimentos, FaixaVagas, FaixaVoucher, Faq, Lentes, Lojas, nomesLojas, Numeros, Rodape, SeloVagas, Topo, Vitrine, FotoDestaque } from "@/components/Secoes";
 
 export default function Oferta() {
   const o = otica.ofertaPrincipal;
@@ -21,12 +21,13 @@ export default function Oferta() {
                 <li className="entrar" style={{ animationDelay: `${270 + i * 80}ms` }} key={b}>{b}</li>
               ))}
             </ul>
+            <div className="cta-linha hero-cta entrar" style={{ animationDelay: "500ms" }}>
+              <a className="botao brilho" href="#voucher">{o.cta}</a>
+              {otica.escassez?.destaqueBotao && <span className="chip-desconto claro">{otica.escassez.destaqueBotao}</span>}
+            </div>
           </div>
-          <div className="cartao entrar" style={{ animationDelay: "200ms" }} id="voucher">
-            <h2>Garanta seu voucher</h2>
-            <p className="leve">Preencha e nossa equipe chama você no WhatsApp.</p>
-            <SeloVagas />
-            <LeadForm lojas={nomesLojas} cta={o.cta} destaque={otica.escassez?.destaqueBotao} />
+          <div className="entrar" style={{ animationDelay: "200ms" }}>
+            <FotoDestaque />
           </div>
         </div>
       </section>
@@ -60,12 +61,16 @@ export default function Oferta() {
       <Depoimentos />
       <Lojas />
       <Faq />
-      <section className="bloco centro final">
-        <div className="container estreito revelar">
-          <h2>Pronto para garantir o seu?</h2>
-          <div className="cta-linha centro-linha">
-            <a className="botao brilho" href="#voucher">{o.cta}</a>
-            {otica.escassez?.destaqueBotao && <span className="chip-desconto">{otica.escassez.destaqueBotao}</span>}
+      <section className="form-final" id="voucher">
+        <div className="container">
+          <div className="cartao revelar">
+            <h2>Aproveite agora mesmo as melhores ofertas!</h2>
+            <p className="leve">Complete o cadastro e receba seu voucher de desconto. Simples, rápido e vantajoso.</p>
+            <SeloVagas />
+            <LeadForm lojas={nomesLojas} cta={o.cta} destaque={otica.escassez?.destaqueBotao} />
+          </div>
+          <div className="revelar form-foto">
+            <FotoDestaque variante="form" />
           </div>
         </div>
       </section>

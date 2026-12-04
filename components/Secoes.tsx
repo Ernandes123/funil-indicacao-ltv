@@ -25,14 +25,48 @@ export function FaixaVagas() {
   );
 }
 
-export function Topo() {
+export function Topo({ cta = true }: { cta?: boolean }) {
+  const e = otica.escassez;
+  const aviso = e?.vagas && e.cabecalho ? e.cabecalho.replace("{vagas}", String(e.vagas)) : "";
   return (
     <header className="topo">
       <div className="container">
         <div className="marca">{otica.logoUrl ? <img src={otica.logoUrl} alt={otica.nome} /> : otica.nome}</div>
-        <small>{otica.cidade}</small>
+        {cta ? (
+          <div className="topo-cta">
+            {aviso && (
+              <span className="topo-aviso">
+                <span className="ponto" aria-hidden="true" />
+                {aviso.split(String(e.vagas)).map((t, i, a) => (i < a.length - 1 ? <span key={i}>{t}<b>{e.vagas}</b></span> : <span key={i}>{t}</span>))}
+              </span>
+            )}
+            <a className="botao topo-botao" href="#voucher">{otica.ofertaPrincipal.cta}</a>
+          </div>
+        ) : (
+          <small>{otica.cidade}</small>
+        )}
       </div>
     </header>
+  );
+}
+
+export function FotoDestaque({ variante = "topo" }: { variante?: "topo" | "form" }) {
+  if (otica.fotoDestaque) {
+    return (
+      <div className={`foto-destaque v-${variante}`}>
+        <img src={otica.fotoDestaque} alt="" />
+      </div>
+    );
+  }
+  const imgs = (otica.vitrine ?? []).flatMap((v) => v.imagens).slice(0, 5);
+  return (
+    <div className={`colagem v-${variante}`} aria-hidden="true">
+      <span className="anel a1" />
+      <span className="anel a2" />
+      {imgs.map((src, i) => (
+        <img key={src} src={src} alt="" className={`peca p${i + 1}`} />
+      ))}
+    </div>
   );
 }
 

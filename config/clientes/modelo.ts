@@ -27,6 +27,7 @@ export const modelo: Otica = {
     vagas: 17,
     faixa: "{vagas} vagas limitadas",
     destaqueBotao: "Desconto para usar na loja",
+    cabecalho: "{vagas} vouchers de desconto para usar na loja",
   },
 
   // Oferta de quem chega pelo anúncio
@@ -80,7 +81,8 @@ export const modelo: Otica = {
     { titulo: "Filtro de luz azul", texto: "Mais conforto para quem passa o dia no computador e no celular." },
   ],
 
-  fotosLoja: [], // ex.: ["/lojas/fachada.jpg", "/lojas/interior.jpg"]
+  fotosLoja: [],
+  fotoDestaque: "", // ex.: "/fotos/destaque.jpg" (foto com fundo claro, pessoa à direita) // ex.: ["/lojas/fachada.jpg", "/lojas/interior.jpg"]
 
   // Página de confirmação. "desde" e "avaliacoes" só com dados reais da ótica (vazio = não aparece).
   quemSomos: {

@@ -5,7 +5,7 @@ export default function Regulamento() {
   const r = otica.recompensa;
   return (
     <>
-      <Topo />
+      <Topo cta={false} />
       <main className="container estreito" style={{ padding: "40px 20px" }}>
         <h1>Regulamento do programa de indicação</h1>
         <ol>
