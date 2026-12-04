@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-type Props = { lojas: string[]; cta: string; refCodigo?: string };
+type Props = { lojas: string[]; cta: string; refCodigo?: string; destaque?: string };
 
 const CHAVES = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_adset", "fbclid", "gclid"];
 
@@ -10,7 +10,7 @@ function lerCookie(nome: string) {
   return document.cookie.split("; ").find((c) => c.startsWith(nome + "="))?.split("=")[1] ?? "";
 }
 
-export default function LeadForm({ lojas, cta, refCodigo }: Props) {
+export default function LeadForm({ lojas, cta, refCodigo, destaque }: Props) {
   const router = useRouter();
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
@@ -97,7 +97,15 @@ export default function LeadForm({ lojas, cta, refCodigo }: Props) {
         </span>
       </label>
       {erro && <div className="erro">{erro}</div>}
-      <button className="botao" disabled={enviando}>{enviando ? "Enviando..." : cta}</button>
+      <div className={destaque ? "cta-linha" : undefined}>
+        <button className="botao brilho" disabled={enviando}>{enviando ? "Enviando..." : cta}</button>
+        {destaque && (
+          <span className="chip-desconto">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
+            {destaque}
+          </span>
+        )}
+      </div>
     </form>
   );
 }

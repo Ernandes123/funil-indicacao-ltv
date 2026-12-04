@@ -24,6 +24,7 @@ export default async function Obrigado({ searchParams }: { searchParams: Promise
     <>
       <Topo />
       <section className="hero">
+        <div className="aurora" aria-hidden="true"><span /><span /><span /></div>
         <div className="container" style={{ gridTemplateColumns: "1fr" }}>
           <div className="estreito centro">
             <span className="selo">
