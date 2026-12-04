@@ -67,12 +67,12 @@ export const modelo: Otica = {
   ],
 
   // Vitrine de óculos: 4 fotos por categoria (carrossel) + botão "Quero meu voucher".
-  // Imagens em /public/img (ilustrações da LTV; troque por fotos reais da ótica, de preferência quadradas e com fundo claro).
+  // Imagens em /public/img (fotos quadradas, fundo branco).
   vitrine: [
-    { titulo: "Óculos de grau", texto: "Precisão e estilo para enxergar bem todos os dias.", imagens: ["/img/grau-1.svg", "/img/grau-2.svg", "/img/grau-3.svg", "/img/grau-4.svg"] },
-    { titulo: "Óculos de sol", texto: "Proteção UV com design moderno para qualquer ocasião.", imagens: ["/img/sol-1.svg", "/img/sol-2.svg", "/img/sol-3.svg", "/img/sol-4.svg"] },
-    { titulo: "Clip-on", texto: "Um óculos de grau que vira óculos de sol em segundos.", imagens: ["/img/clipon-1.svg", "/img/clipon-2.svg", "/img/clipon-3.svg", "/img/clipon-4.svg"] },
-    { titulo: "Infantil", texto: "Armações leves, coloridas e resistentes para os pequenos.", imagens: ["/img/infantil-1.svg", "/img/infantil-2.svg", "/img/infantil-3.svg", "/img/infantil-4.svg"] },
+    { titulo: "Óculos de grau", texto: "Precisão e estilo para enxergar bem todos os dias.", imagens: ["/img/grau-1.webp", "/img/grau-2.webp", "/img/grau-3.webp", "/img/grau-4.webp"] },
+    { titulo: "Óculos de sol", texto: "Proteção UV com design moderno para qualquer ocasião.", imagens: ["/img/sol-1.webp", "/img/sol-2.webp", "/img/sol-3.webp", "/img/sol-4.webp"] },
+    { titulo: "Clip-on", texto: "Um óculos de grau que vira óculos de sol em segundos.", imagens: ["/img/clipon-1.webp", "/img/clipon-2.webp", "/img/clipon-3.webp", "/img/clipon-4.webp"] },
+    { titulo: "Infantil", texto: "Armações leves, coloridas e resistentes para os pequenos.", imagens: ["/img/infantil-1.webp", "/img/infantil-2.webp", "/img/infantil-3.webp", "/img/infantil-4.webp"] },
   ],
 
   lentes: [
