@@ -43,9 +43,7 @@ export function Topo({ cta = true }: { cta?: boolean }) {
             )}
             <a className="botao topo-botao" href="#voucher">{otica.ofertaPrincipal.cta}</a>
           </div>
-        ) : (
-          <small>{otica.cidade}</small>
-        )}
+        ) : null}
       </div>
     </header>
   );
