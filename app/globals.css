@@ -371,3 +371,12 @@ table.tab td{padding:10px;border-top:1px solid #eef1f3;vertical-align:middle}
 }
 .foto-recorte.v-topo img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%);mask-image:linear-gradient(to right,transparent 0,#000 14%)}
 .foto-recorte.v-form img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 8%);mask-image:linear-gradient(to left,transparent 0,#000 8%)}
+
+/* formulário final: no computador a foto fica no alto, ao lado do cadastro, e acompanha a rolagem */
+@media (min-width:821px){
+  .form-final:has(.foto-recorte){padding-bottom:80px}
+  .form-final:has(.foto-recorte) .container{align-items:start}
+  .form-final:has(.foto-recorte) .cartao{margin-bottom:0}
+  .form-final .form-foto{position:sticky;top:110px}
+  .foto-recorte.v-form img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 8%),linear-gradient(180deg,transparent 0,#000 5%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent 0,#000 8%),linear-gradient(180deg,transparent 0,#000 5%,#000 80%,transparent);mask-composite:intersect}
+}
