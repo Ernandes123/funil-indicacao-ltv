@@ -316,6 +316,8 @@ table.tab td{padding:10px;border-top:1px solid #eef1f3;vertical-align:middle}
 .tag.ruim{background:#fee2e2;color:#991b1b}
 .resumo-mes{margin-top:16px}
 .resumo-mes .tab td:first-child{font-weight:600}
+.resumo-mes .tab.ano{font-size:13px;white-space:nowrap}
+.resumo-mes .tab.ano tr.total td{background:#f1f4f6}
 .mini{font:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid #cfd6dc;background:#fff;cursor:pointer;text-decoration:none;color:#1d2327;display:inline-block}
 .mini.prim{background:var(--primaria);color:#fff;border-color:var(--primaria)}
 .barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}

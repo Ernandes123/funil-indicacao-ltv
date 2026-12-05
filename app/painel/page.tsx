@@ -5,7 +5,7 @@ import { banco, Lead, modoDemo } from "@/nucleo/db";
 import { planilhaConfigurada } from "@/nucleo/sheets";
 import { voucherValido } from "@/nucleo/regras";
 import { formatarData, formatarTelefone } from "@/nucleo/util";
-import { lerResumoDoMes, mesAtual, MESES, planilhaAgendamentos } from "@/nucleo/agendamentos";
+import { lerResumoLtv, planilhaResumo } from "@/nucleo/agendamentos";
 import type { LinhaResumo } from "@/nucleo/resumo";
 
 export const dynamic = "force-dynamic";
@@ -27,19 +27,14 @@ function rotuloSituacao(l: LinhaResumo) {
   return <span className={`tag ${classe}`}>{l.textoSituacao}</span>;
 }
 
-function nomeMes(m: string) {
-  return m.charAt(0) + m.slice(1).toLowerCase();
-}
-
-export default async function Painel({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string; mes?: string }> }) {
+export default async function Painel({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string }> }) {
   const quem = await papel();
   if (!quem) redirect("/painel/login");
   // O resumo do mês é só da LTV: a ótica (senha do cliente) não vê.
-  const verResumo = quem === "ltv" && Boolean(planilhaAgendamentos());
-  const { ok, erro, mes: mesPedido } = await searchParams;
-  const mesSel = MESES.find((m) => m === mesPedido?.toUpperCase()) ?? mesAtual();
+  const verResumo = quem === "ltv" && Boolean(planilhaResumo());
+  const { ok, erro } = await searchParams;
   const db = banco();
-  const [leads, vouchers, resumo] = await Promise.all([db.listarLeads(), db.listarVouchers(), verResumo ? lerResumoDoMes(mesSel) : null]);
+  const [leads, vouchers, resumo] = await Promise.all([db.listarLeads(), db.listarVouchers(), verResumo ? lerResumoLtv() : null]);
   const porCodigo = new Map(leads.map((l) => [l.codigo, l]));
   const porId = new Map(leads.map((l) => [l.id, l]));
 
@@ -91,19 +86,12 @@ export default async function Painel({ searchParams }: { searchParams: Promise<{
 
       {verResumo && (
         <section className="resumo-mes">
-          <div className="barra">
-            <h2 style={{ margin: 0 }}>Resumo do mês · {nomeMes(mesSel)} <span className="tag off" style={{ verticalAlign: "middle" }}>Só LTV</span></h2>
-            <form method="get" style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <select name="mes" defaultValue={mesSel} className="mini">
-                {MESES.map((m) => (
-                  <option key={m} value={m}>{nomeMes(m)}</option>
-                ))}
-              </select>
-              <button className="mini">Ver mês</button>
-            </form>
-          </div>
+          <h2>
+            Resumo do mês{resumo?.ok && resumo.mes ? ` · ${resumo.mes}` : ""}{" "}
+            <span className="tag off" style={{ verticalAlign: "middle" }}>Só LTV</span>
+          </h2>
           {resumo && !resumo.ok && <div className="erro">{resumo.erro}</div>}
-          {resumo?.ok && resumo.linhas.length === 0 && <div className="aviso">A aba {nomeMes(mesSel)} ainda não tem resumo.</div>}
+          {resumo?.ok && resumo.linhas.length === 0 && <div className="aviso">A planilha de resumo ainda não tem dados.</div>}
           {resumo?.ok && resumo.linhas.length > 0 && (
             <>
               <div className="kpis">
@@ -130,12 +118,35 @@ export default async function Painel({ searchParams }: { searchParams: Promise<{
                   </tbody>
                 </table>
               </div>
-              <p style={{ color: "#5b6670", fontSize: 13 }}>Dados da planilha de resumo da LTV ({nomeMes(mesSel)}). Atualiza sozinho ao abrir o painel. A ótica não vê esta parte.</p>
             </>
           )}
+          {resumo?.ok && resumo.ano && resumo.ano.linhas.length > 0 && (
+            <>
+              <h2>Resumo do ano</h2>
+              <div className="tabwrap">
+                <table className="tab ano">
+                  <thead>
+                    <tr>{resumo.ano.cabecalho.map((c) => <th key={c}>{c}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {resumo.ano.linhas.map((r) => (
+                      <tr key={r[0]}>{r.map((c, i) => <td key={i}>{i === 0 ? <b>{c}</b> : c || "—"}</td>)}</tr>
+                    ))}
+                    {resumo.ano.total && (
+                      <tr className="total">{resumo.ano.total.map((c, i) => <td key={i}><b>{c || "—"}</b></td>)}</tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+          <p style={{ color: "#5b6670", fontSize: 13 }}>
+            Dados da planilha de resumo da LTV. Para ver outro mês, troque o mês na célula dourada da planilha. A ótica não vê esta parte.
+          </p>
         </section>
       )}
 
+      {verResumo && <h2>Indicações</h2>}
       <div className="kpis">
         <Kpi valor={leads.length} rotulo="Cadastros no total" />
         <Kpi valor={indicados.length} rotulo="Cadastros por indicação" />

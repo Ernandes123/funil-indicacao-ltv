@@ -78,3 +78,26 @@ test("resumo do mês da planilha de agendamentos", async () => {
   assert.equal(linhas[0].rotulo, "Leads do mês");
   assert.deepEqual(linhas.map((l) => l.situacao), [null, "bom", "otimo", "abaixo"]);
 });
+
+test("aba RESUMO DO MÊS da planilha da LTV", async () => {
+  const { lerAbaResumo } = await import("../nucleo/resumo.ts");
+  const r = lerAbaResumo([
+    ["LTV COMPANY · Resumo"],
+    [],
+    ["MÊS DO RESUMO (escolha):", "dez./2026", "Troque o mês"],
+    [],
+    ["RESUMO DO MÊS", "RESULTADO", "REFERÊNCIA DO MERCADO (ÓTICAS)", "SITUAÇÃO"],
+    ["Leads do mês", "160"],
+    ["Custo por lead", "R$ 6,56", "Até R$ 10 = bom", "BOM"],
+    [],
+    ["MÊS", "LEADS", "INVESTIMENTO", "AGENDAMENTOS"],
+    ["dez./2026", "160", "R$ 1.050,00", "71"],
+    ["jan./2027", "", "R$ 0,00", "0"],
+    ["TOTAL", "160", "R$ 1.050,00", "71"],
+  ]);
+  assert.equal(r.mes, "dez./2026");
+  assert.equal(r.linhas.length, 2);
+  assert.equal(r.linhas[1].situacao, "bom");
+  assert.deepEqual(r.ano?.linhas.map((l) => l[0]), ["dez./2026"]);
+  assert.equal(r.ano?.total?.[1], "160");
+});
