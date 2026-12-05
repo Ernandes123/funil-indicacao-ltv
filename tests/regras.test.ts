@@ -62,3 +62,19 @@ test("só conta compra depois do cadastro", () => {
   const r = comprasQualificadas(leads, vendas);
   assert.deepEqual(r.map((x) => x.lead.id), ["1", "4"]);
 });
+
+test("resumo do mês da planilha de agendamentos", async () => {
+  const { linhasParaResumo } = await import("../nucleo/resumo.ts");
+  const linhas = linhasParaResumo([
+    ["RESUMO DO MÊS", "RESULTADO", "REFERÊNCIA DO MERCADO (ÓTICAS)", "SITUAÇÃO"],
+    ["Leads do mês (digite aqui)", "160"],
+    ["Custo por lead (investimento ÷ leads)", "R$ 6,56", "Até R$ 10 por lead = bom", "BOM"],
+    ["Taxa de agendamento (agend. ÷ leads)", "44%", "40% ou mais = ideal", "ÓTIMO"],
+    ["Taxa de comparecimento", "51%", "Acima de 60% = bom", "ABAIXO DO IDEAL"],
+    [],
+    ["não lê depois da linha vazia", "1"],
+  ]);
+  assert.equal(linhas.length, 4);
+  assert.equal(linhas[0].rotulo, "Leads do mês");
+  assert.deepEqual(linhas.map((l) => l.situacao), [null, "bom", "otimo", "abaixo"]);
+});

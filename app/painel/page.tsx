@@ -5,6 +5,8 @@ import { banco, Lead, modoDemo } from "@/nucleo/db";
 import { planilhaConfigurada } from "@/nucleo/sheets";
 import { voucherValido } from "@/nucleo/regras";
 import { formatarData, formatarTelefone } from "@/nucleo/util";
+import { lerResumoDoMes, mesAtual, MESES, planilhaAgendamentos } from "@/nucleo/agendamentos";
+import type { LinhaResumo } from "@/nucleo/resumo";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +19,24 @@ function Kpi({ valor, rotulo }: { valor: string | number; rotulo: string }) {
   );
 }
 
-export default async function Painel({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string }> }) {
+const DESTAQUES = ["Leads do mês", "Agendamentos", "Compareceram", "Vendas", "Faturamento do mês", "Ticket médio"];
+
+function rotuloSituacao(l: LinhaResumo) {
+  if (!l.textoSituacao) return null;
+  const classe = l.situacao === "otimo" ? "otimo" : l.situacao === "bom" ? "ok" : l.situacao === "abaixo" ? "ruim" : "off";
+  return <span className={`tag ${classe}`}>{l.textoSituacao}</span>;
+}
+
+function nomeMes(m: string) {
+  return m.charAt(0) + m.slice(1).toLowerCase();
+}
+
+export default async function Painel({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string; mes?: string }> }) {
   if (!(await logado())) redirect("/painel/login");
-  const { ok, erro } = await searchParams;
+  const { ok, erro, mes: mesPedido } = await searchParams;
+  const mesSel = MESES.find((m) => m === mesPedido?.toUpperCase()) ?? mesAtual();
   const db = banco();
-  const [leads, vouchers] = await Promise.all([db.listarLeads(), db.listarVouchers()]);
+  const [leads, vouchers, resumo] = await Promise.all([db.listarLeads(), db.listarVouchers(), lerResumoDoMes(mesSel)]);
   const porCodigo = new Map(leads.map((l) => [l.codigo, l]));
   const porId = new Map(leads.map((l) => [l.id, l]));
 
@@ -70,6 +85,53 @@ export default async function Painel({ searchParams }: { searchParams: Promise<{
       {!planilhaConfigurada() && <div className="aviso">A planilha de vendas ainda não está conectada. Enquanto isso, use “Marcar compra” na lista de indicações.</div>}
       {ok && <div className="sucesso">{ok}</div>}
       {erro && <div className="erro">{erro}</div>}
+
+      {planilhaAgendamentos() && (
+        <section className="resumo-mes">
+          <div className="barra">
+            <h2 style={{ margin: 0 }}>Resumo do mês · {nomeMes(mesSel)}</h2>
+            <form method="get" style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <select name="mes" defaultValue={mesSel} className="mini">
+                {MESES.map((m) => (
+                  <option key={m} value={m}>{nomeMes(m)}</option>
+                ))}
+              </select>
+              <button className="mini">Ver mês</button>
+            </form>
+          </div>
+          {resumo && !resumo.ok && <div className="erro">{resumo.erro}</div>}
+          {resumo?.ok && resumo.linhas.length === 0 && <div className="aviso">A aba {nomeMes(mesSel)} ainda não tem resumo.</div>}
+          {resumo?.ok && resumo.linhas.length > 0 && (
+            <>
+              <div className="kpis">
+                {resumo.linhas
+                  .filter((l) => DESTAQUES.includes(l.rotulo))
+                  .map((l) => (
+                    <Kpi key={l.rotulo} valor={l.resultado} rotulo={l.rotulo} />
+                  ))}
+              </div>
+              <div className="tabwrap">
+                <table className="tab">
+                  <thead>
+                    <tr><th>Indicador</th><th>Resultado</th><th>Referência do mercado (óticas)</th><th>Situação</th></tr>
+                  </thead>
+                  <tbody>
+                    {resumo.linhas.map((l) => (
+                      <tr key={l.rotulo}>
+                        <td>{l.rotulo}</td>
+                        <td><b>{l.resultado}</b></td>
+                        <td style={{ color: "#5b6670" }}>{l.referencia || "—"}</td>
+                        <td>{rotuloSituacao(l) ?? "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p style={{ color: "#5b6670", fontSize: 13 }}>Dados da planilha de agendamentos, aba {nomeMes(mesSel)}. Atualiza sozinho ao abrir o painel.</p>
+            </>
+          )}
+        </section>
+      )}
 
       <div className="kpis">
         <Kpi valor={leads.length} rotulo="Cadastros no total" />
