@@ -107,6 +107,9 @@ export const modelo: Otica = {
     { p: "Como funciona o meu link de indicação?", r: "Cada amigo que comprar pelo seu link libera 20% de desconto na sua próxima compra. Sem limite." },
   ],
 
+  // Planilha "RESUMO LTV - Agendamentos Ótica Modelo (só LTV)", aba "RESUMO DO MÊS". O cliente não tem acesso.
+  resumoLtv: { planilhaId: "1junVTHBHB_KfmUrCI2mtaLZRNWYIX495mMX6hyf8n3A" },
+
   depoimentos: [
     { nome: "Maria S.", loja: "Loja Centro", texto: "Saí com meu óculos pronto no mesmo dia. Atendimento excelente!" },
     { nome: "João P.", loja: "Loja Shopping", texto: "Preço justo e lente de qualidade. Já indiquei para minha família." },

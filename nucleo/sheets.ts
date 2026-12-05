@@ -38,19 +38,29 @@ export function planilhaConfigurada() {
   );
 }
 
-export async function lerVendasDaPlanilha(): Promise<Venda[]> {
-  const id = process.env.GOOGLE_SHEET_ID!;
-  const aba = process.env.GOOGLE_SHEET_TAB || "Vendas";
-  const cred = credencialGoogle()!;
+/** Lê um intervalo de qualquer planilha compartilhada com a conta de serviço. */
+export async function lerIntervalo(
+  planilhaId: string,
+  intervalo: string,
+  render: "UNFORMATTED_VALUE" | "FORMATTED_VALUE" = "UNFORMATTED_VALUE",
+): Promise<unknown[][]> {
+  const cred = credencialGoogle();
+  if (!cred) throw new Error("Conta de serviço do Google não configurada.");
   const jwt = new JWT({
     email: cred.email,
     key: cred.chave,
     scopes: ["https://www.googleapis.com/auth/spreadsheets.readonly"],
   });
   const { token } = await jwt.getAccessToken();
-  const url = `https://sheets.googleapis.com/v4/spreadsheets/${id}/values/${encodeURIComponent(aba)}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER`;
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${planilhaId}/values/${encodeURIComponent(intervalo)}?valueRenderOption=${render}&dateTimeRenderOption=SERIAL_NUMBER`;
   const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
   if (!r.ok) throw new Error(`Google Sheets ${r.status}: ${await r.text()}`);
   const json = (await r.json()) as { values?: unknown[][] };
-  return linhasParaVendas(json.values ?? []);
+  return json.values ?? [];
+}
+
+export async function lerVendasDaPlanilha(): Promise<Venda[]> {
+  const id = process.env.GOOGLE_SHEET_ID!;
+  const aba = process.env.GOOGLE_SHEET_TAB || "Vendas";
+  return linhasParaVendas(await lerIntervalo(id, aba));
 }
