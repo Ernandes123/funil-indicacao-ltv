@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { otica } from "@/config/otica";
-import { logado } from "@/nucleo/auth";
+import { papel } from "@/nucleo/auth";
 import { banco, Lead, modoDemo } from "@/nucleo/db";
 import { planilhaConfigurada } from "@/nucleo/sheets";
 import { voucherValido } from "@/nucleo/regras";
@@ -32,11 +32,14 @@ function nomeMes(m: string) {
 }
 
 export default async function Painel({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string; mes?: string }> }) {
-  if (!(await logado())) redirect("/painel/login");
+  const quem = await papel();
+  if (!quem) redirect("/painel/login");
+  // O resumo do mês é só da LTV: a ótica (senha do cliente) não vê.
+  const verResumo = quem === "ltv" && Boolean(planilhaAgendamentos());
   const { ok, erro, mes: mesPedido } = await searchParams;
   const mesSel = MESES.find((m) => m === mesPedido?.toUpperCase()) ?? mesAtual();
   const db = banco();
-  const [leads, vouchers, resumo] = await Promise.all([db.listarLeads(), db.listarVouchers(), lerResumoDoMes(mesSel)]);
+  const [leads, vouchers, resumo] = await Promise.all([db.listarLeads(), db.listarVouchers(), verResumo ? lerResumoDoMes(mesSel) : null]);
   const porCodigo = new Map(leads.map((l) => [l.codigo, l]));
   const porId = new Map(leads.map((l) => [l.id, l]));
 
@@ -86,10 +89,10 @@ export default async function Painel({ searchParams }: { searchParams: Promise<{
       {ok && <div className="sucesso">{ok}</div>}
       {erro && <div className="erro">{erro}</div>}
 
-      {planilhaAgendamentos() && (
+      {verResumo && (
         <section className="resumo-mes">
           <div className="barra">
-            <h2 style={{ margin: 0 }}>Resumo do mês · {nomeMes(mesSel)}</h2>
+            <h2 style={{ margin: 0 }}>Resumo do mês · {nomeMes(mesSel)} <span className="tag off" style={{ verticalAlign: "middle" }}>Só LTV</span></h2>
             <form method="get" style={{ display: "flex", gap: 8, alignItems: "center" }}>
               <select name="mes" defaultValue={mesSel} className="mini">
                 {MESES.map((m) => (
@@ -127,7 +130,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<{
                   </tbody>
                 </table>
               </div>
-              <p style={{ color: "#5b6670", fontSize: 13 }}>Dados da planilha de agendamentos, aba {nomeMes(mesSel)}. Atualiza sozinho ao abrir o painel.</p>
+              <p style={{ color: "#5b6670", fontSize: 13 }}>Dados da planilha de resumo da LTV ({nomeMes(mesSel)}). Atualiza sozinho ao abrir o painel. A ótica não vê esta parte.</p>
             </>
           )}
         </section>
